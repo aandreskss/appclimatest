@@ -1,0 +1,445 @@
+/* ─── Scene container ─────────────────────────────── */
+.weather-scene {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Lightning flash ─────────────────────────────── */
+.scene-flash {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 0.04s;
+  pointer-events: none;
+  z-index: 20;
+}
+.scene-flash.active {
+  background: rgba(255, 255, 230, 0.55);
+}
+
+/* ─── Sun ─────────────────────────────────────────── */
+.sun {
+  position: absolute;
+  top: 28px;
+  right: 90px;
+  width: 64px;
+  height: 64px;
+  z-index: 2;
+}
+
+.sun-halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 60, 0.25) 0%, transparent 65%);
+  animation: sun-breathe 4s ease-in-out infinite;
+}
+
+.sun-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #ffe566, #ffb800);
+  box-shadow: 0 0 24px rgba(255, 200, 0, 0.7), 0 0 60px rgba(255, 200, 0, 0.3);
+  animation: sun-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sun-breathe {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 24px rgba(255, 200, 0, 0.7); }
+  50%       { transform: scale(1.07); box-shadow: 0 0 40px rgba(255, 200, 0, 0.9); }
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -20px;
+  animation: rays-rotate 12s linear infinite;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 14px;
+  margin-left: -1.5px;
+  margin-top: -56px;
+  background: linear-gradient(to top, rgba(255, 210, 50, 0.8), transparent);
+  border-radius: 2px;
+  transform-origin: 50% calc(100% + 28px);
+}
+
+@keyframes rays-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Clouds ──────────────────────────────────────── */
+.cloud {
+  position: absolute;
+  left: -180px;
+  animation: cloud-move linear infinite;
+  z-index: 3;
+}
+
+.c-body {
+  width: 120px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+}
+.c-b1 {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  top: -26px;
+  left: 18px;
+}
+.c-b2 {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  top: -18px;
+  left: 62px;
+}
+
+.cloud-dark .c-body,
+.cloud-dark .c-b1,
+.cloud-dark .c-b2 {
+  background: rgba(60, 70, 90, 0.9);
+}
+
+@keyframes cloud-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 200px)); }
+}
+
+/* ─── Rain ────────────────────────────────────────── */
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rain-drop {
+  position: absolute;
+  top: -20px;
+  width: 1.8px;
+  background: linear-gradient(to bottom, transparent, rgba(170, 210, 245, 0.85));
+  border-radius: 2px;
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  from { transform: translateY(0)   rotate(12deg); }
+  to   { transform: translateY(320px) rotate(12deg); }
+}
+
+/* ─── Fog ─────────────────────────────────────────── */
+.fog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(
+    to bottom,
+    transparent 20%,
+    rgba(180, 195, 210, 0.45) 60%,
+    rgba(190, 205, 215, 0.65) 100%
+  );
+  animation: fog-pulse 7s ease-in-out infinite;
+}
+
+@keyframes fog-pulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1;   }
+}
+
+/* ─── Buildings ───────────────────────────────────── */
+.scene-buildings {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 140px;
+  z-index: 6;
+}
+
+/* ─── Ground ──────────────────────────────────────── */
+.scene-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: linear-gradient(to bottom, #1e3a1e 0%, #122210 100%);
+  border-top: 2px solid #2d5a2d;
+  z-index: 7;
+}
+
+.scene-storm .scene-ground,
+.scene-rain .scene-ground {
+  background: linear-gradient(to bottom, #1a2a1a 0%, #0e1a0e 100%);
+  border-top-color: #203020;
+}
+
+/* ─── People layer ────────────────────────────────── */
+.scene-people-layer {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ─── Person base ─────────────────────────────────── */
+.person {
+  position: absolute;
+  bottom: 0;
+  animation: person-traverse var(--duration, 8s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.person-flipped { transform: scaleX(-1); }
+.person-flipped.person { animation: person-traverse-flip var(--duration, 8s) linear var(--delay, 0s) infinite; }
+
+@keyframes person-traverse {
+  0%   { transform: translateX(-60px)         scaleX(1); }
+  100% { transform: translateX(min(110vw, 1350px)) scaleX(1); }
+}
+@keyframes person-traverse-flip {
+  0%   { transform: translateX(-60px)         scaleX(-1); }
+  100% { transform: translateX(min(110vw, 1350px)) scaleX(-1); }
+}
+
+/* ── Walk ──────────────────────────────────────────── */
+.person-walk .leg-l {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-a 0.52s ease-in-out infinite alternate;
+}
+.person-walk .leg-r {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-b 0.52s ease-in-out infinite alternate;
+}
+.person-walk .arm-l {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: leg-swing-b 0.52s ease-in-out infinite alternate;
+}
+.person-walk .arm-r {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: leg-swing-a 0.52s ease-in-out infinite alternate;
+}
+.person-walk .person-svg {
+  animation: walk-bob 0.52s ease-in-out infinite;
+}
+
+@keyframes leg-swing-a {
+  from { transform: rotate(-22deg); }
+  to   { transform: rotate(22deg);  }
+}
+@keyframes leg-swing-b {
+  from { transform: rotate(22deg);  }
+  to   { transform: rotate(-22deg); }
+}
+@keyframes walk-bob {
+  0%, 100% { transform: translateY(0)   scale(var(--scale, 1)); }
+  50%       { transform: translateY(-3px) scale(var(--scale, 1)); }
+}
+
+/* ── Run ───────────────────────────────────────────── */
+.person-run .leg-l {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-a 0.22s ease-in-out infinite alternate;
+}
+.person-run .leg-r {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-b 0.22s ease-in-out infinite alternate;
+}
+.person-run .arm-l {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: arm-run-b 0.22s ease-in-out infinite alternate;
+}
+.person-run .arm-r {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: arm-run-a 0.22s ease-in-out infinite alternate;
+}
+.person-run .person-svg {
+  animation: run-lean 0.22s ease-in-out infinite;
+}
+
+@keyframes arm-run-a {
+  from { transform: rotate(-35deg); }
+  to   { transform: rotate(35deg);  }
+}
+@keyframes arm-run-b {
+  from { transform: rotate(35deg);  }
+  to   { transform: rotate(-35deg); }
+}
+@keyframes run-lean {
+  0%, 100% { transform: rotate(-6deg) translateY(0)    scale(var(--scale, 1)); }
+  50%       { transform: rotate(-6deg) translateY(-5px) scale(var(--scale, 1)); }
+}
+
+/* ── Umbrella ──────────────────────────────────────── */
+.person-umbrella .leg-l {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-a 0.65s ease-in-out infinite alternate;
+}
+.person-umbrella .leg-r {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-b 0.65s ease-in-out infinite alternate;
+}
+.person-umbrella .person-svg {
+  animation: walk-bob 0.65s ease-in-out infinite;
+  --scale: 1;
+}
+
+/* ── Kid (bouncy) ──────────────────────────────────── */
+.person-kid .leg-l {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-a 0.38s ease-in-out infinite alternate;
+}
+.person-kid .leg-r {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-b 0.38s ease-in-out infinite alternate;
+}
+.person-kid .arm-l {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: leg-swing-b 0.38s ease-in-out infinite alternate;
+}
+.person-kid .arm-r {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: leg-swing-a 0.38s ease-in-out infinite alternate;
+}
+.person-kid .person-svg {
+  animation: kid-bounce 0.38s ease-in-out infinite;
+}
+@keyframes kid-bounce {
+  0%, 100% { transform: translateY(0)    scale(var(--scale, 0.78)); }
+  50%       { transform: translateY(-8px) scale(var(--scale, 0.78)); }
+}
+
+/* ── Sunbather (static, horizontal) ───────────────── */
+.person-sunbather {
+  animation: sunbather-idle 1s linear 0s 1 forwards !important;
+  bottom: 14px !important;
+  left: 55% !important;
+}
+@keyframes sunbather-idle {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.person-sunbather .person-svg {
+  transform: rotate(90deg) scale(var(--scale, 1));
+  transform-origin: bottom center;
+}
+
+/* ── Fanning (hot sun) ─────────────────────────────── */
+.person-fanning .leg-l {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-a 0.75s ease-in-out infinite alternate;
+}
+.person-fanning .leg-r {
+  transform-box: fill-box;
+  transform-origin: 20px 33px;
+  animation: leg-swing-b 0.75s ease-in-out infinite alternate;
+}
+.person-fanning .arm-fan {
+  transform-box: fill-box;
+  transform-origin: 20px 19px;
+  animation: fan-swing 0.25s ease-in-out infinite alternate;
+}
+.person-fanning .person-svg {
+  animation: walk-bob 0.75s ease-in-out infinite;
+}
+@keyframes fan-swing {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(10deg); }
+}
+
+/* ─── Scene info label ────────────────────────────── */
+.scene-info {
+  position: absolute;
+  bottom: 60px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scene-city-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  letter-spacing: 0.4px;
+}
+
+.scene-city-temp {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ─── Puddles (rain) ──────────────────────────────── */
+.scene-rain .scene-ground::before,
+.scene-storm .scene-ground::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 8%;
+  width: 60px;
+  height: 10px;
+  background: rgba(100, 160, 220, 0.35);
+  border-radius: 50%;
+  box-shadow:
+    140px 4px 0 rgba(100, 160, 220, 0.25),
+    300px 2px 0 rgba(100, 160, 220, 0.3),
+    500px 5px 0 rgba(100, 160, 220, 0.2),
+    700px 3px 0 rgba(100, 160, 220, 0.28);
+  animation: puddle-ripple 2s ease-in-out infinite;
+}
+
+@keyframes puddle-ripple {
+  0%, 100% { transform: scaleX(1);    opacity: 0.6; }
+  50%       { transform: scaleX(1.05); opacity: 1;   }
+}
+
+/* ─── Sunny ground tint ───────────────────────────── */
+.scene-sunny .scene-ground {
+  background: linear-gradient(to bottom, #2d5a1e 0%, #1a3a10 100%);
+  border-top-color: #4a7a30;
+}
+
+/* ─── Responsive ──────────────────────────────────── */
+@media (max-width: 600px) {
+  .weather-scene { height: 240px; }
+  .sun { right: 30px; top: 20px; width: 50px; height: 50px; }
+  .scene-info { bottom: 56px; }
+}
